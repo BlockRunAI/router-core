@@ -1298,7 +1298,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       // dropped there.
       primary: "google/gemini-3.6-flash", // $0.75/$3.75, 1M ctx, vision + tools — 3.5's affinity, carried
       fallback: [
-        "anthropic/claude-haiku-4.5", // $1/$5
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "zai/glm-5.3", // $1.40/$4.40, 1M ctx
         "google/gemini-3.5-flash-lite", // $0.30/$2.50 — written where 2.5 Flash sat (retired 2026-12-01); the duplicate after it is dropped
         "deepseek/deepseek-chat", // $0.14/$0.28
@@ -1367,7 +1367,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       fallback: [
         "openai/gpt-5.6-luna", // $0.20/$1.20 — lightweight agentic tier of GPT-5.6
         "zai/glm-5.3-flash", // $0.15/$0.50 — tool calls verified live 2026-08-27
-        "anthropic/claude-haiku-4.5", // $1/$5
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "google/gemini-3.5-flash-lite", // $0.30/$2.50 — 2.5 Flash's successor (retired 2026-12-01)
       ],
     },
@@ -1382,7 +1382,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "zai/glm-5.3-flash", // $0.15/$0.50 — tools verified
         "openai/gpt-5.6-terra", // $2/$12
         "openai/gpt-4o-mini", // $0.15/$0.60 — reliable tool calling
-        "anthropic/claude-haiku-4.5", // $1/$5
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "deepseek/deepseek-chat", // $0.14/$0.28
         "moonshot/kimi-k3.1-pro", // $2/$10 — tool_agent band 0.85
       ],

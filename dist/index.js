@@ -1915,8 +1915,8 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "google/gemini-3.6-flash",
       // $0.75/$3.75, 1M ctx, vision + tools — 3.5's affinity, carried
       fallback: [
-        "anthropic/claude-haiku-4.5",
-        // $1/$5
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "zai/glm-5.3",
         // $1.40/$4.40, 1M ctx
         "google/gemini-3.5-flash-lite",
@@ -2019,8 +2019,8 @@ var DEFAULT_ROUTING_CONFIG = {
         // $0.20/$1.20 — lightweight agentic tier of GPT-5.6
         "zai/glm-5.3-flash",
         // $0.15/$0.50 — tool calls verified live 2026-08-27
-        "anthropic/claude-haiku-4.5",
-        // $1/$5
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "google/gemini-3.5-flash-lite"
         // $0.30/$2.50 — 2.5 Flash's successor (retired 2026-12-01)
       ]
@@ -2041,8 +2041,8 @@ var DEFAULT_ROUTING_CONFIG = {
         // $2/$12
         "openai/gpt-4o-mini",
         // $0.15/$0.60 — reliable tool calling
-        "anthropic/claude-haiku-4.5",
-        // $1/$5
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50, 1M ctx — haiku-4.5's successor (2026-12-06)
         "deepseek/deepseek-chat",
         // $0.14/$0.28
         "moonshot/kimi-k3.1-pro"
@@ -2143,6 +2143,12 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: true
   },
+  "anthropic/claude-haiku-5.5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
   "anthropic/claude-opus-4.5": {
     contextWindow: 2e5,
     maxOutputTokens: 64e3,
@@ -2231,23 +2237,11 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: false
   },
-  "google/gemini-2.5-flash": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
   "google/gemini-2.5-flash-lite": {
     contextWindow: 1048576,
     maxOutputTokens: 65536,
     supportsTools: true,
     supportsVision: false
-  },
-  "google/gemini-2.5-pro": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
   },
   "google/gemini-3-flash-preview": {
     contextWindow: 1048576,
@@ -2271,7 +2265,7 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     contextWindow: 1048576,
     maxOutputTokens: 65536,
     supportsTools: true,
-    supportsVision: false
+    supportsVision: true
   },
   "google/gemini-3.6-flash": {
     contextWindow: 1048576,
@@ -2333,16 +2327,16 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: true
   },
+  "moonshot/kimi-k3.1-pro-fast": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: false,
+    supportsVision: true
+  },
   "nvidia/minimax-m3.1-flash": {
     // supportsTools: not probed — fails closed
     contextWindow: 1048576,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "nvidia/muse-glimmer-30b": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 131072,
     maxOutputTokens: 16384,
     supportsTools: false,
     supportsVision: false
@@ -2608,11 +2602,25 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: false
   },
+  "stepfun/step-5-preview": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 32768,
+    supportsTools: false,
+    supportsVision: true
+  },
   "tencent/hy4-preview": {
     contextWindow: 1048576,
     maxOutputTokens: 64e3,
     supportsTools: true,
     supportsVision: false
+  },
+  "thinkingmachines/inkling-2-small": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 32768,
+    supportsTools: false,
+    supportsVision: true
   },
   "xai/grok-4.3": {
     contextWindow: 1e6,
@@ -2717,6 +2725,14 @@ var model_profiles_generated_default = {
     latencyMs: 3157.4,
     p95LatencyMs: 3170.7,
     outputTokensPerSecond: 162.16,
+    errorRate: 0,
+    samples: 3
+  },
+  "anthropic/claude-haiku-5.5": {
+    measuredAt: "2026-12-06T22:02:49Z",
+    latencyMs: 3735,
+    p95LatencyMs: 4436.8,
+    outputTokensPerSecond: 140.71,
     errorRate: 0,
     samples: 3
   },

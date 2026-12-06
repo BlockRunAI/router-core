@@ -161,6 +161,9 @@ const SUPERSEDED: Readonly<Record<string, string>> = {
   "openai/gpt-5.5": "openai/gpt-6.2-sol",
   "openai/gpt-5.4": "openai/gpt-6.2-sol",
   "openai/gpt-5.4-nano": "openai/gpt-6-luna",
+  // 2026-12-06: same rule, one family. Haiku 5.5 is $0.10/$0.50 against 4.5's
+  // $1/$5 (its >100K step, $0.50/$2.50, is still half 4.5's flat rate).
+  "anthropic/claude-haiku-4.5": "anthropic/claude-haiku-5.5",
 };
 
 describe("superseded models (2026-11-27 refresh)", () => {

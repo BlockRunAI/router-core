@@ -16,6 +16,10 @@
     "supportsTools": true,
     "probedAt": "2026-08-29T16:51:33Z"
   },
+  "anthropic/claude-haiku-5.5": {
+    "supportsTools": true,
+    "probedAt": "2026-12-06T22:02:49Z"
+  },
   "anthropic/claude-opus-4.5": {
     "supportsTools": true,
     "probedAt": "2026-08-29T16:51:33Z"
