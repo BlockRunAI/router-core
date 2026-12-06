@@ -23,6 +23,14 @@
     "errorRate": 0,
     "samples": 3
   },
+  "anthropic/claude-haiku-5.5": {
+    "measuredAt": "2026-12-06T22:02:49Z",
+    "latencyMs": 3735,
+    "p95LatencyMs": 4436.8,
+    "outputTokensPerSecond": 140.71,
+    "errorRate": 0,
+    "samples": 3
+  },
   "anthropic/claude-opus-4.5": {
     "measuredAt": "2026-08-29T16:51:33Z",
     "latencyMs": 6497.7,

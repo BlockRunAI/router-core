@@ -52,7 +52,7 @@
    "openai/gpt-4o-mini",
    "openai/gpt-5.6-luna",
    "zai/glm-5.3-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "google/gemini-3.5-flash-lite",
    "anthropic/claude-opus-5",
    "openai/gpt-4.1",
@@ -101,27 +101,28 @@
  {
   "prompt": 2,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (16 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.015438400000000001,
+  "reasoning": "score=-0.08 | short (16 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0009344,
   "baselineCost": 0.057679999999999995,
-  "savings": 0.7323439667128987,
+  "savings": 0.9838002773925104,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -260,7 +261,7 @@
    "openai/gpt-4o-mini",
    "openai/gpt-5.6-luna",
    "zai/glm-5.3-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "google/gemini-3.5-flash-lite",
    "anthropic/claude-opus-5",
    "anthropic/claude-sonnet-5",
@@ -302,27 +303,28 @@
  {
   "prompt": 7,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (13 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.0222989,
+  "reasoning": "score=-0.08 | short (13 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0013416,
   "baselineCost": 0.08326499999999999,
-  "savings": 0.7321935987509758,
+  "savings": 0.983887587822014,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -470,7 +472,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -518,27 +520,28 @@
  {
   "prompt": 12,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.708477270409738,
   "method": "portfolio",
-  "reasoning": "score=-0.07 | short (32 tokens), references (following) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.0017184000000000004,
+  "reasoning": "score=-0.07 | short (32 tokens), references (following) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.000128,
   "baselineCost": 0.00656,
-  "savings": 0.7380487804878049,
+  "savings": 0.9804878048780489,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -732,7 +735,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -784,7 +787,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=5",
+  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
   "costEstimate": 0.008589500000000002,
   "baselineCost": 0.032045000000000004,
   "savings": 0.7319550631923858,
@@ -794,6 +797,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "google/gemini-3-flash-preview",
+   "google/gemini-3.5-flash-lite",
    "openai/gpt-5.6-luna"
   ],
   "candidateScores": [
@@ -998,7 +1002,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -1987,7 +1991,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | eco | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | eco | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
   "costEstimate": 0.011271200000000002,
   "baselineCost": 0.032045000000000004,
   "savings": 0.6482696208456857,
@@ -1995,7 +1999,8 @@
   "candidates": [
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-luna",
-   "openai/gpt-6-luna"
+   "openai/gpt-6-luna",
+   "google/gemini-3.5-flash-lite"
   ],
   "candidateScores": [
    {
@@ -2341,7 +2346,7 @@
    "openai/gpt-4o-mini",
    "openai/gpt-5.6-luna",
    "zai/glm-5.3-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "google/gemini-3.5-flash-lite",
    "anthropic/claude-opus-5",
    "openai/gpt-4.1",
@@ -2390,27 +2395,28 @@
  {
   "prompt": 2,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (16 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.015438400000000001,
+  "reasoning": "score=-0.08 | short (16 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0009344,
   "baselineCost": 0.057679999999999995,
-  "savings": 0.7323439667128987,
+  "savings": 0.9838002773925104,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -2549,7 +2555,7 @@
    "openai/gpt-4o-mini",
    "openai/gpt-5.6-luna",
    "zai/glm-5.3-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "google/gemini-3.5-flash-lite",
    "anthropic/claude-opus-5",
    "anthropic/claude-sonnet-5",
@@ -2591,27 +2597,28 @@
  {
   "prompt": 7,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (13 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.0222989,
+  "reasoning": "score=-0.08 | short (13 tokens) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0013416,
   "baselineCost": 0.08326499999999999,
-  "savings": 0.7321935987509758,
+  "savings": 0.983887587822014,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -2759,7 +2766,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -2807,27 +2814,28 @@
  {
   "prompt": 12,
   "profile": "auto",
-  "model": "google/gemini-3-flash-preview",
+  "model": "google/gemini-3.5-flash-lite",
   "tier": "SIMPLE",
   "confidence": 0.708477270409738,
   "method": "portfolio",
-  "reasoning": "score=-0.07 | short (32 tokens), references (following) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
-  "costEstimate": 0.0017184000000000004,
+  "reasoning": "score=-0.07 | short (32 tokens), references (following) | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.000128,
   "baselineCost": 0.00656,
-  "savings": 0.7380487804878049,
+  "savings": 0.9804878048780489,
   "agenticScore": 0,
   "candidates": [
+   "google/gemini-3.5-flash-lite",
    "google/gemini-3-flash-preview",
    "openai/gpt-5.6-luna",
    "openai/gpt-6-luna"
   ],
   "candidateScores": [
    {
-    "model": "google/gemini-3-flash-preview",
-    "score": 0.7268977078124272,
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7305268360088744,
     "quality": 0.68,
     "cost": 0.5,
-    "speed": 0.5328243973203874,
+    "speed": 0.5846690858410604,
     "reliability": 1
    }
   ],
@@ -3021,7 +3029,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -3073,7 +3081,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=5",
+  "reasoning": "score=-0.06 | short (9 tokens), creative (write a) | ambiguous -> default: MEDIUM | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
   "costEstimate": 0.008589500000000002,
   "baselineCost": 0.032045000000000004,
   "savings": 0.7319550631923858,
@@ -3083,6 +3091,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "google/gemini-3-flash-preview",
+   "google/gemini-3.5-flash-lite",
    "openai/gpt-5.6-luna"
   ],
   "candidateScores": [
@@ -3287,7 +3296,7 @@
    "zai/glm-5.3-flash",
    "openai/gpt-5.6-terra",
    "openai/gpt-4o-mini",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "deepseek/deepseek-chat",
    "moonshot/kimi-k3.1-pro",
    "anthropic/claude-opus-5",
@@ -3347,7 +3356,7 @@
   "candidates": [
    "google/gemini-3.5-flash-lite",
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "zai/glm-5.3",
    "deepseek/deepseek-chat"
   ],
@@ -3388,7 +3397,7 @@
    "anthropic/claude-sonnet-5",
    "anthropic/claude-sonnet-5.5",
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "zai/glm-5.3",
    "google/gemini-3.5-flash-lite",
    "deepseek/deepseek-chat",
@@ -3444,14 +3453,15 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (16 tokens) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=2",
+  "reasoning": "score=-0.08 | short (16 tokens) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
   "costEstimate": 0.015460800000000002,
   "baselineCost": 0.057679999999999995,
   "savings": 0,
   "agenticScore": 0,
   "candidates": [
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5"
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
   ],
   "candidateScores": [
    {
@@ -3612,7 +3622,7 @@
   "candidates": [
    "anthropic/claude-opus-4.8",
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "zai/glm-5.3",
    "google/gemini-3.5-flash-lite",
    "deepseek/deepseek-chat",
@@ -3661,14 +3671,15 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (13 tokens) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=2",
+  "reasoning": "score=-0.08 | short (13 tokens) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
   "costEstimate": 0.0223171,
   "baselineCost": 0.08326499999999999,
   "savings": 0,
   "agenticScore": 0,
   "candidates": [
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5"
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
   ],
   "candidateScores": [
    {
@@ -3869,14 +3880,15 @@
   "tier": "SIMPLE",
   "confidence": 0.708477270409738,
   "method": "portfolio",
-  "reasoning": "score=-0.07 | short (32 tokens), references (following) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=2",
+  "reasoning": "score=-0.07 | short (32 tokens), references (following) | premium | v3 task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
   "costEstimate": 0.0017632000000000004,
   "baselineCost": 0.00656,
   "savings": 0,
   "agenticScore": 0,
   "candidates": [
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5"
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
   ],
   "candidateScores": [
    {
@@ -4004,7 +4016,7 @@
   "candidates": [
    "google/gemini-3.5-flash-lite",
    "google/gemini-3.6-flash",
-   "anthropic/claude-haiku-4.5",
+   "anthropic/claude-haiku-5.5",
    "zai/glm-5.3",
    "deepseek/deepseek-chat"
   ],
