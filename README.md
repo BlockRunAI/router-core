@@ -31,9 +31,9 @@ They reach the same decision on the same request, because they all run this pack
 
 </div>
 
-> **`@blockrun/router-core`** is a **smart LLM router** — an automatic model selector that decides which model should answer a request. It classifies the request across 15 local dimensions, removes every model that *cannot* satisfy the request contract, ranks only the survivors on task fit, cost, speed and reliability, and returns the winner plus an ordered fallback chain — in about a quarter of a millisecond, with no inference call and no network access.
+> **`@blockrun/router-core`** is a **smart LLM router** — an automatic model selector that decides which model should answer a request. It classifies the request across 15 local dimensions, removes every model that *cannot* satisfy the request contract, ranks only the survivors on task fit, cost, speed and reliability, and returns the winner plus an ordered fallback chain — in about 0.05 ms once warm ([measured](#quick-start)), with no inference call and no network access.
 >
-> It is deliberately product-neutral. There is no wallet, no gateway client, no proxy server, no agent loop, no payment handling, no telemetry transport, and no benchmark runner in this repository. Those live in the products. This is the part they share.
+> It is deliberately product-neutral. There is no wallet, no gateway client, no proxy server, no agent loop, no payment handling, no telemetry transport, and no quality-benchmark runner in this repository. Those live in the products. This is the part they share.
 >
 > The claim here is **not** "this picks better models than you would." [Our own benchmark declines to make that claim](#the-benchmark) — the interval on the quality gain crosses zero, and it says so. The claim is narrower and checkable: the pick never violates the request contract, it costs nothing to compute, it is identical every time across six packages and two languages, and it comes with the reason attached.
 
@@ -58,7 +58,7 @@ Four properties are, and each one is a design constraint in this repository rath
 | Property | What it rules out | Where it is enforced |
 |---|---|---|
 | **Fails closed** | A cheap model winning a request it cannot physically serve — no tools, no vision, no context room | Hard filters run *before* scoring; the only fail-open is a request no listed model can serve at all, and it is visible in the decision ([stage 2](#2--apply-hard-eligibility)) |
-| **No inference on the hot path** | Paying a model, a vendor or a round trip to decide which model to pay | Deterministic feature extraction only: ~0.05 ms, $0.00, zero network calls |
+| **No inference on the hot path** | Paying a model, a vendor or a round trip to decide which model to pay | Deterministic feature extraction only: ~0.05 ms warm, $0.00, zero network calls |
 | **One decision everywhere** | Six products quietly disagreeing about the same request | Single engine, plus a line-by-line Python port held to cross-language parity |
 | **Auditable by construction** | "The router picked it" as the whole explanation | `tier`, `taskType`, `confidence`, per-candidate `candidateScores` and a `reasoning` string on every decision, and an 88-request snapshot that fails CI when any of them move |
 
@@ -153,7 +153,16 @@ Real output from the bundled defaults (`node` on the committed `dist/`):
 }
 ```
 
-**Measured cost of a decision: ~0.05 ms warm, ~0.15 ms including JIT warm-up** (mixed prompt shapes up to 33KB, Node 22, M-series laptop — feature extraction is bounded, so a 400KB prompt still routes in under 0.1 ms). No process leaves the machine.
+**Measured cost of a decision**: `node scripts/bench-route.mjs` on the committed `dist/`, Node 22.14.0, Apple M3 (8 cores), macOS, 2026-12-07. The corpus is the 88 requests the decision snapshot pins, with prompts up to 56 KB.
+
+| Regime | Per decision |
+|---|---|
+| Warm (17,600 timed after 5,000 untimed) | mean **0.049 ms**, p50 0.043 ms, p99 0.14 ms |
+| Warm, one 389 KB prompt | mean 0.15 ms, p99 0.24 ms |
+| First pass over the corpus in a fresh process | mean 0.65 ms |
+| First decision in a process (once) | ~37 ms, mostly compiling and caching the keyword matchers |
+
+Feature extraction stops at a fixed scan limit (`promptTruncationChars`), so a 389 KB prompt costs about three times a typical one, not a hundred. Three consecutive runs agreed to within about 3%. The machine was shared with other work at the time (load average about 19), so a quiet machine may be a little faster. No process leaves the machine.
 
 ---
 
@@ -244,11 +253,27 @@ Routing quality is measured on **full agent sessions**, not prompt labels, becau
 
 Three arms per task triple — previous rules router, this constraint-first router, and fixed flagship — sharing a frozen model catalog, pricing snapshot, tool surface and scorer.
 
-**V3.4 checkpoint:** verified task success **49% → 57%** (+8 points). Normalized cost per *successful* task fell **6.4%**. Against pinning the flagship on every task, the router used **8.9%** of the normalized token cost while giving up 10 points of success.
+**Three-arm agent checkpoint** — experiment `EVO-B5E8-3ARM-300-001`, 100 valid task triples, closed 2026-08-05 by ledger entry `EVO-B5E8-3ARM-BROWSE-V24-001-001`. This is **not** the V3.4 release result; that one is [below](#the-v34-release-gate--a-fixture-corpus). Verified task success was **49%** for the previous rules router, **57%** for this router (+8 points) and **67%** for the fixed flagship. Normalized cost per *successful* task fell **6.4%** ($0.1406 → $0.1315). Against pinning the flagship on every task, the router used **8.9%** of the normalized token cost while giving up 10 points of success.
 
-And the limits, because a benchmark that only publishes wins is not evidence: the paired 95% interval on the quality gain is **−1.9 to +15.5 points** and crosses zero; the router is *not* statistically proven better across the production distribution; it does not match flagship quality; p95 session latency regressed. The machine-readable scorecard records `releaseEligible: false`.
+And the limits, because a benchmark that only publishes wins is not evidence: the paired 95% interval on the quality gain (103 old/new pairs) is **−1.9 to +15.5 points** and crosses zero; the router is *not* statistically proven better across the production distribution; it trails the flagship by 10 points (95% interval −19 to −1); p95 session latency regressed from 464 s to 706 s. The run did not pass its release gates, and its scorecard records `releaseEligible: false`. Its task pool included held-out tasks, so it cannot be reproduced from the public corpus.
 
-📄 **Full method, figures and the four failure classes: [A Constraint-First Model Router for AI Agents](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing)**
+📄 **Full method, figures and the four failure classes: [A Constraint-First Model Router for AI Agents](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing)** — the report's URL says v3-4, but every number in it is from this three-arm checkpoint.
+
+### The V3.4 release gate — a fixture corpus
+
+V3.4 was released on a different and smaller experiment (2026-07-22, artifact `benchmark-router-v3.4-locale-guard-2026-07-22`): a 62-task fixture corpus spanning structured output, code, reasoning, long context, risk, international, tool-agent and vision tasks, run three times in randomized order for 186 paired outcomes against the previous policy.
+
+| Metric | Point | 95% bootstrap interval | Gate |
+|---|---:|---:|---|
+| Task success difference | +3.23 points | +0.54 to +6.45 | pass |
+| Estimated decision-cost ratio | 59.84% | 53.74% to 66.46% | favorable |
+| p95 latency ratio | 0.965x | 0.879x to 1.000x | pass |
+
+It is a fixture-corpus result, not a universal production claim.
+
+### Reproducing a result
+
+Neither run above can be rerun from this repository, which has no quality-benchmark runner. The public, reproducible benchmark is **[RouterBench](https://github.com/BlockRunAI/RouterBench)** (Agent-text v3 corpus): pinned public tasks, adapters, validators and scoring code, with cost per successful task as the headline metric. Its public results start with the first measured run on that corpus, and each will carry its run id.
 
 ### How fast and reliable is each model? — the live performance run
 
@@ -539,7 +564,8 @@ A stronger model reviews the dangerous command before it runs. Built on the Type
 
 | Resource | What it covers |
 |---|---|
-| [Constraint-first router report](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing) | Full V3.4 method, figures, statistics and limits |
+| [Constraint-first router report](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing) | The three-arm agent checkpoint (`EVO-B5E8-3ARM-300-001`): method, figures, statistics and limits. Not the V3.4 release result |
+| [RouterBench](https://github.com/BlockRunAI/RouterBench) | The public, reproducible router benchmark: cost per successful task on pinned agent tasks |
 | [Observatory](https://blockrun.ai/observatory) | Live model latency, p95, uptime and error rate |
 | [Model pricing](https://blockrun.ai/models) | Current catalog and prices |
 | [Routing profiles](https://github.com/BlockRunAI/ClawRouter/blob/main/docs/routing-profiles.md) | Eco / Auto / Premium in product terms |
@@ -557,13 +583,13 @@ Because the price of the decision was never the hard part. What is hard is a dec
 It chooses the model per request instead of pinning one. Every turn is classified across 15 local dimensions, every model that cannot satisfy the request contract is removed, and the survivors are ranked on task fit, cost, speed and reliability. "Smart" here means *automatic model selection with an auditable reason* — not a second LLM guessing on the hot path.
 
 **Smart routing without a second model call — how?**
-The classifier is deterministic feature extraction, not inference. That is what keeps a smart routing decision at ~0.05 ms and $0.00, so routing is never the expensive part of the request.
+The classifier is deterministic feature extraction, not inference. That is what keeps a warm smart routing decision at ~0.05 ms and $0.00, so routing is never the expensive part of the request.
 
 **Can I use this without BlockRun?**
 Yes. It is MIT-licensed and has no BlockRun dependency — you supply `modelPricing` and, optionally, `modelCapabilities`. The default config happens to be tuned against BlockRun's catalog; replace it and the engine routes across yours.
 
 **Does it call an LLM to decide?**
-No. There is no classifier model, no network access, and no I/O on the decision path. A warm decision costs ~0.05 ms.
+No. There is no classifier model, no network access, and no I/O on the decision path. A warm decision costs ~0.05 ms; the first one in a process costs ~37 ms while it compiles its keyword matchers ([measured](#quick-start)).
 
 **Is it deterministic?**
 Yes, for identical inputs, configuration, model metadata and time. `options.now` exists so time-windowed promotions are testable.
