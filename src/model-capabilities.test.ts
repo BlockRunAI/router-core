@@ -22,6 +22,7 @@ describe("generated model capability snapshot", () => {
     "openai/gpt-6-sol",
     "openai/gpt-6.1-terra",
     "openai/gpt-6.2-astra",
+    "openai/gpt-6.3-astra",
     "openai/gpt-6.2-sol",
     "poolside/laguna-xs-2.1",
     "qwen/qwen3.8-flash",

@@ -26,5 +26,9 @@
   "deepseek/deepseek-v4.1-flash": {
     "supportsVision": false,
     "reason": "The 2026-11-08 catalog began tagging deepseek/deepseek-v4.1-flash \"vision\" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes on both chains; then remove this entry."
+  },
+  "openai/gpt-6.3-astra": {
+    "supportsTools": true,
+    "reason": "Released 2026-12-11. Not yet run through the gateway probe (probe-model-profiles.mjs needs a funded wallet). Tool calling was verified on OpenAI's API with BlockRun's key the same day (blockrun#1274): function tools on /v1/responses returned a well-formed call and a two-round function-call history answered 200; on /v1/chat/completions tools are refused at any reasoning effort, and the gateway already sends every gpt-6 tool call to /v1/responses. Same contract as gpt-6.2-astra, which the gateway probe verified on 2026-11-27. Replace with a gateway probe row on the next funded probe run."
   }
 }

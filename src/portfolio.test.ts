@@ -43,6 +43,7 @@ const pricing = new Map<string, ModelPricing>([
   ["google/gemini-4-neon", { inputPrice: 3, outputPrice: 15 }],
   ["openai/gpt-5.6-luna-pro", { inputPrice: 0.2, outputPrice: 1.2 }],
   ["openai/gpt-6.2-astra", { inputPrice: 8, outputPrice: 40 }],
+  ["openai/gpt-6.3-astra", { inputPrice: 8, outputPrice: 40 }],
   ["openai/gpt-6.2-sol", { inputPrice: 2, outputPrice: 10 }],
 ]);
 
@@ -132,7 +133,7 @@ describe("PortfolioStrategy", () => {
       hasTools: true,
       requiresTools: true,
       toolCount: 1,
-      unavailableModels: ["openai/gpt-6.2-astra"],
+      unavailableModels: ["openai/gpt-6.3-astra"],
     });
 
     expect(decision.taskType).toBe("tool_agent");
@@ -155,6 +156,8 @@ describe("PortfolioStrategy", () => {
         "deepseek/deepseek-v4.1-flash",
       ]),
     );
+    expect(decision.candidates).not.toContain("openai/gpt-6.3-astra");
+    // Superseded by GPT-6.3 Astra on 2026-12-11: priced, but no longer listed.
     expect(decision.candidates).not.toContain("openai/gpt-6.2-astra");
     // Superseded by the GPT-6.2 pair on 2026-11-27: priced, but no longer listed.
     expect(decision.candidates).not.toContain("openai/gpt-6-sol");
