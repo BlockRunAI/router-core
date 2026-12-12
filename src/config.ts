@@ -1128,6 +1128,11 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
   //    gateways keep serving it from Azure at its own $0.05/$0.40 until
   //    2027-02-09. It is hidden and in no chain, and none is added.
   //
+  // Retirements 2026-12-11 (no provider serves Xiaomi MiMo V2.5 or V2.5 Pro;
+  // the gateways redirect both to deepseek/deepseek-v4.1-flash — blockrun
+  // CAT-025b): neither sat in a configured chain. mimo-v2.5 is dropped from
+  // VERIFIED_TOOL_FALLBACKS (portfolio.ts), where the successor already sits.
+  //
   // Generation refresh 2026-11-27 (owner-approved). Nothing below is retired
   // at the gateway — every id it replaces still answers on both chains. The
   // rule: a fallback rung, or a primary with no calibration behind it, moves

@@ -1685,6 +1685,11 @@ var DEFAULT_ROUTING_CONFIG = {
   //    gateways keep serving it from Azure at its own $0.05/$0.40 until
   //    2027-02-09. It is hidden and in no chain, and none is added.
   //
+  // Retirements 2026-12-11 (no provider serves Xiaomi MiMo V2.5 or V2.5 Pro;
+  // the gateways redirect both to deepseek/deepseek-v4.1-flash — blockrun
+  // CAT-025b): neither sat in a configured chain. mimo-v2.5 is dropped from
+  // VERIFIED_TOOL_FALLBACKS (portfolio.ts), where the successor already sits.
+  //
   // Generation refresh 2026-11-27 (owner-approved). Nothing below is retired
   // at the gateway — every id it replaces still answers on both chains. The
   // rule: a fallback rung, or a primary with no calibration behind it, moves
@@ -2405,12 +2410,6 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: false
   },
-  "openai/gpt-5-mini": {
-    contextWindow: 2e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
   "openai/gpt-5.1": {
     contextWindow: 4e5,
     maxOutputTokens: 128e3,
@@ -2553,12 +2552,6 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
     supportsTools: true,
     supportsVision: true
   },
-  "openai/o3": {
-    contextWindow: 2e5,
-    maxOutputTokens: 1e5,
-    supportsTools: true,
-    supportsVision: false
-  },
   "poolside/laguna-s-2.1": {
     // supportsTools: gateway unavailable at probe time — fails closed
     contextWindow: 1048576,
@@ -2649,18 +2642,6 @@ var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
   "xai/grok-build-0.1": {
     contextWindow: 256e3,
     maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "xiaomi/mimo-v2.5": {
-    contextWindow: 1048576,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "xiaomi/mimo-v2.5-pro": {
-    contextWindow: 1048576,
-    maxOutputTokens: 131072,
     supportsTools: true,
     supportsVision: false
   },
@@ -4165,8 +4146,7 @@ var VERIFIED_TOOL_FALLBACKS = [
   "openai/gpt-6.2-astra",
   "openai/gpt-6.2-sol",
   "xai/grok-4.6",
-  "xai/grok-4.7",
-  "xiaomi/mimo-v2.5"
+  "xai/grok-4.7"
 ];
 function isEligible(modelId, features, maxOutputTokens, options) {
   const model = options.modelCapabilities?.[modelId] ?? DEFAULT_MODEL_CAPABILITIES[modelId];

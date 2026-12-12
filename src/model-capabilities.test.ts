@@ -29,7 +29,6 @@ describe("generated model capability snapshot", () => {
     "tencent/hy4-preview",
     "xai/grok-4.6",
     "xai/grok-4.7",
-    "xiaomi/mimo-v2.5",
   ])("accepts a live-probed tool call from %s", (model) => {
     expect(DEFAULT_MODEL_CAPABILITIES[model]?.supportsTools).toBe(true);
   });

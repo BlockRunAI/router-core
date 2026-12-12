@@ -37,7 +37,7 @@ const pricing = new Map<string, ModelPricing>([
   ["openai/gpt-6-sol", { inputPrice: 1.75, outputPrice: 14 }],
   ["xai/grok-4.6", { inputPrice: 2, outputPrice: 10 }],
   ["xai/grok-4.7", { inputPrice: 2.5, outputPrice: 12 }],
-  ["xiaomi/mimo-v2.5", { inputPrice: 0.5, outputPrice: 2 }],
+  ["deepseek/deepseek-v4.1-flash", { inputPrice: 0.093, outputPrice: 0.186 }],
   ["google/gemini-4-argon", { inputPrice: 2, outputPrice: 10 }],
   ["google/gemini-4-hydrogen", { inputPrice: 1.5, outputPrice: 7.5 }],
   ["google/gemini-4-neon", { inputPrice: 3, outputPrice: 15 }],
@@ -152,7 +152,7 @@ describe("PortfolioStrategy", () => {
         "openai/gpt-6.2-sol",
         "xai/grok-4.6",
         "xai/grok-4.7",
-        "xiaomi/mimo-v2.5",
+        "deepseek/deepseek-v4.1-flash",
       ]),
     );
     expect(decision.candidates).not.toContain("openai/gpt-6.2-astra");
@@ -169,8 +169,9 @@ describe("PortfolioStrategy", () => {
 
     expect(decision.taskType).toBe("chat");
     // Both sit only in VERIFIED_TOOL_FALLBACKS (gpt-6-luna and sonnet-5.5,
-    // which this test used to name, joined configured chains on 2026-11-27).
-    expect(decision.candidates).not.toContain("xiaomi/mimo-v2.5");
+    // which this test used to name, joined configured chains on 2026-11-27;
+    // deepseek-v4.1-flash took retired mimo-v2.5's place here on 2026-12-11).
+    expect(decision.candidates).not.toContain("deepseek/deepseek-v4.1-flash");
     expect(decision.candidates).not.toContain("google/gemini-4-neon");
   });
 
