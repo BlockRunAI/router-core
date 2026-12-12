@@ -41,7 +41,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.0032001,
   "baselineCost": 0.032005,
   "savings": 0.9000124980471801,
@@ -73,7 +73,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -251,7 +250,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (20 tokens) | agentic (tools) | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (20 tokens) | agentic (tools) | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.020291200000000002,
   "baselineCost": 0.0577,
   "savings": 0.6483327556325823,
@@ -283,7 +282,6 @@
    "google/gemini-4-carbon",
    "anthropic/claude-sonnet-5.5",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -459,7 +457,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7373034537835593,
   "method": "portfolio",
-  "reasoning": "score=0.09 | long (1217 tokens), references (following) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=0.09 | long (1217 tokens), references (following) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0084417,
   "baselineCost": 0.089285,
   "savings": 0.905452203617629,
@@ -492,7 +490,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -722,7 +719,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0006437999999999999,
   "baselineCost": 0.0065899999999999995,
   "savings": 0.9023065250379363,
@@ -755,7 +752,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -989,7 +985,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=0.08 | long (14423 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=0.08 | long (14423 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0046423,
   "baselineCost": 0.104115,
   "savings": 0.9554118042549105,
@@ -1020,7 +1016,6 @@
    "openai/gpt-6-luna",
    "xai/grok-4.6",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "anthropic/claude-fable-5.1",
@@ -1088,7 +1083,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (1 tokens) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (1 tokens) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.0005163000000000001,
   "baselineCost": 0.032005,
   "savings": 0.9838681456022498,
@@ -1120,7 +1115,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -1322,7 +1316,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (20 tokens) | eco | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (20 tokens) | eco | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.0009656,
   "baselineCost": 0.0577,
   "savings": 0.9832651646447141,
@@ -1354,7 +1348,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -1577,7 +1570,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7373034537835593,
   "method": "portfolio",
-  "reasoning": "score=0.09 | long (1217 tokens), references (following) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=31",
+  "reasoning": "score=0.09 | long (1217 tokens), references (following) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
   "costEstimate": 0.0084417,
   "baselineCost": 0.089285,
   "savings": 0.905452203617629,
@@ -1611,7 +1604,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -1885,7 +1877,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=31",
+  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
   "costEstimate": 0.0006437999999999999,
   "baselineCost": 0.0065899999999999995,
   "savings": 0.9023065250379363,
@@ -1919,7 +1911,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -2194,7 +2185,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=0.08 | long (14423 tokens) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=31",
+  "reasoning": "score=0.08 | long (14423 tokens) | eco | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
   "costEstimate": 0.0046423,
   "baselineCost": 0.104115,
   "savings": 0.9554118042549105,
@@ -2226,7 +2217,6 @@
    "google/gemini-3.8-flash",
    "xai/grok-4.6",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "anthropic/claude-fable-5.1",
@@ -2335,7 +2325,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.0032001,
   "baselineCost": 0.032005,
   "savings": 0.9000124980471801,
@@ -2367,7 +2357,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -2545,7 +2534,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (20 tokens) | agentic (tools) | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "reasoning": "score=-0.08 | short (20 tokens) | agentic (tools) | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
   "costEstimate": 0.020291200000000002,
   "baselineCost": 0.0577,
   "savings": 0.6483327556325823,
@@ -2577,7 +2566,6 @@
    "google/gemini-4-carbon",
    "anthropic/claude-sonnet-5.5",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -2753,7 +2741,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7373034537835593,
   "method": "portfolio",
-  "reasoning": "score=0.09 | long (1217 tokens), references (following) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=0.09 | long (1217 tokens), references (following) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0084417,
   "baselineCost": 0.089285,
   "savings": 0.905452203617629,
@@ -2786,7 +2774,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -3016,7 +3003,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0006437999999999999,
   "baselineCost": 0.0065899999999999995,
   "savings": 0.9023065250379363,
@@ -3049,7 +3036,6 @@
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "anthropic/claude-fable-5.1",
    "google/gemini-4-hydrogen"
   ],
@@ -3283,7 +3269,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=0.08 | long (14423 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=0.08 | long (14423 tokens) | agentic (tools) | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0046423,
   "baselineCost": 0.104115,
   "savings": 0.9554118042549105,
@@ -3314,7 +3300,6 @@
    "openai/gpt-6-luna",
    "xai/grok-4.6",
    "google/gemini-4-neon",
-   "xiaomi/mimo-v2.5",
    "xai/grok-4.7",
    "google/gemini-4-carbon",
    "anthropic/claude-fable-5.1",
@@ -3388,7 +3373,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (1 tokens) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=-0.08 | short (1 tokens) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.0032001,
   "baselineCost": 0.032005,
   "savings": 0,
@@ -3422,8 +3407,7 @@
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
    "xai/grok-4.6",
-   "xai/grok-4.7",
-   "xiaomi/mimo-v2.5"
+   "xai/grok-4.7"
   ],
   "candidateScores": [
    {
@@ -3614,7 +3598,7 @@
   "tier": "SIMPLE",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=-0.08 | short (20 tokens) | premium | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "reasoning": "score=-0.08 | short (20 tokens) | premium | v3 task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
   "costEstimate": 0.020291200000000002,
   "baselineCost": 0.0577,
   "savings": 0,
@@ -3648,8 +3632,7 @@
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
    "xai/grok-4.6",
-   "xai/grok-4.7",
-   "xiaomi/mimo-v2.5"
+   "xai/grok-4.7"
   ],
   "candidateScores": [
    {
@@ -3817,7 +3800,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7373034537835593,
   "method": "portfolio",
-  "reasoning": "score=0.09 | long (1217 tokens), references (following) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "reasoning": "score=0.09 | long (1217 tokens), references (following) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
   "costEstimate": 0.0084417,
   "baselineCost": 0.089285,
   "savings": 0,
@@ -3849,8 +3832,7 @@
    "openai/gpt-6-luna",
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
-   "xai/grok-4.6",
-   "xiaomi/mimo-v2.5"
+   "xai/grok-4.6"
   ],
   "candidateScores": [
    {
@@ -4048,7 +4030,7 @@
   "tier": "MEDIUM",
   "confidence": 0.5,
   "method": "portfolio",
-  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "reasoning": "score=-0.06 | short (38 tokens), imperative (deploy), references (the api), agentic-light (check the, deploy) | ambiguous -> default: MEDIUM | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
   "costEstimate": 0.0006437999999999999,
   "baselineCost": 0.0065899999999999995,
   "savings": 0,
@@ -4080,8 +4062,7 @@
    "openai/gpt-6-luna",
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
-   "xai/grok-4.6",
-   "xiaomi/mimo-v2.5"
+   "xai/grok-4.6"
   ],
   "candidateScores": [
    {
@@ -4287,7 +4268,7 @@
   "tier": "MEDIUM",
   "confidence": 0.7231218051243898,
   "method": "portfolio",
-  "reasoning": "score=0.08 | long (14423 tokens) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "reasoning": "score=0.08 | long (14423 tokens) | premium | v3 task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
   "costEstimate": 0.0046423,
   "baselineCost": 0.104115,
   "savings": 0,
@@ -4319,8 +4300,7 @@
    "openai/gpt-6-luna",
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
-   "xai/grok-4.6",
-   "xiaomi/mimo-v2.5"
+   "xai/grok-4.6"
   ],
   "candidateScores": [
    {

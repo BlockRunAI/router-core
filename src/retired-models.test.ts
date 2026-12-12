@@ -32,6 +32,9 @@ const REDIRECTED: Readonly<Record<string, string>> = {
   // gateways keep serving it from Azure until 2027-02-09: not a redirect.)
   "openai/o3": "openai/gpt-5.4-mini",
   "openai/gpt-5-mini": "openai/gpt-5.6-luna",
+  // 2026-12-11: no provider serves MiMo V2.5 or V2.5 Pro (blockrun CAT-025b).
+  "xiaomi/mimo-v2.5": "deepseek/deepseek-v4.1-flash",
+  "xiaomi/mimo-v2.5-pro": "deepseek/deepseek-v4.1-flash",
 };
 
 const TIER_SETS = ["tiers", "ecoTiers", "premiumTiers", "agenticTiers"] as const;
@@ -46,8 +49,14 @@ function chains(): Array<[string, TierConfig]> {
   return out;
 }
 
+// Retired ids are priced too: a host whose catalog is stale (or that keeps a
+// static fallback list) still hands the router a price for them, and the
+// router must keep them out on its own rather than rely on the host's map.
 const PRICING = new Map(
-  Object.keys(DEFAULT_MODEL_CAPABILITIES).map((model) => [model, { inputPrice: 1, outputPrice: 3 }]),
+  [...Object.keys(DEFAULT_MODEL_CAPABILITIES), ...Object.keys(REDIRECTED)].map((model) => [
+    model,
+    { inputPrice: 1, outputPrice: 3 },
+  ]),
 );
 
 const PROMPTS = [

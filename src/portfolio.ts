@@ -1063,6 +1063,10 @@ function evidenceCandidates(task: TaskType): string[] {
  * (nemotron-3.5-bolt, laguna-xs-2.1) are not admitted either: outside Premium
  * this list is walked cheapest-first, which would put a capacity-limited free
  * tier first in line to rescue a paid tool turn.
+ *
+ * 2026-12-11: xiaomi/mimo-v2.5 leaves the list. No provider serves MiMo V2.5
+ * any more and the gateways redirect it to deepseek/deepseek-v4.1-flash, which
+ * is already listed here, so the rescue it offered is unchanged.
  */
 const VERIFIED_TOOL_FALLBACKS = [
   "anthropic/claude-fable-5.1",
@@ -1081,7 +1085,6 @@ const VERIFIED_TOOL_FALLBACKS = [
   "openai/gpt-6.2-sol",
   "xai/grok-4.6",
   "xai/grok-4.7",
-  "xiaomi/mimo-v2.5",
 ] as const;
 
 function isEligible(
