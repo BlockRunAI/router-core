@@ -433,6 +433,12 @@ export const DEFAULT_MODEL_CAPABILITIES: Readonly<Record<string, ModelCapabiliti
       supportsTools: true,
       supportsVision: true,
     },
+    "openai/gpt-6.3-astra": { // supportsTools: not probed — fails closed; override: Released 2026-12-11. Not yet run through the gateway probe (probe-model-profiles.mjs needs a funded wallet). Tool calling was verified on OpenAI's API with BlockRun's key the same day (blockrun#1274): function tools on /v1/responses returned a well-formed call and a two-round function-call history answered 200; on /v1/chat/completions tools are refused at any reasoning effort, and the gateway already sends every gpt-6 tool call to /v1/responses. Same contract as gpt-6.2-astra, which the gateway probe verified on 2026-11-27. Replace with a gateway probe row on the next funded probe run.
+      contextWindow: 1_050_000,
+      maxOutputTokens: 128_000,
+      supportsTools: true,
+      supportsVision: true,
+    },
     "poolside/laguna-s-2.1": { // supportsTools: gateway unavailable at probe time — fails closed
       contextWindow: 1_048_576,
       maxOutputTokens: 131_072,
