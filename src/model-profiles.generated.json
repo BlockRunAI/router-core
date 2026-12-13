@@ -519,6 +519,14 @@
     "errorRate": 0,
     "samples": 3
   },
+  "openai/gpt-6.3-astra": {
+    "measuredAt": "2026-12-13T05:56:33Z",
+    "latencyMs": 12610.5,
+    "p95LatencyMs": 14212.7,
+    "outputTokensPerSecond": 63.87,
+    "errorRate": 0,
+    "samples": 3
+  },
   "openai/o1": {
     "measuredAt": "2026-08-29T16:51:33Z",
     "latencyMs": 4324.9,

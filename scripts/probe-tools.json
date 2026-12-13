@@ -314,6 +314,10 @@
     "supportsTools": true,
     "probedAt": "2026-11-27T23:25:03Z"
   },
+  "openai/gpt-6.3-astra": {
+    "supportsTools": true,
+    "probedAt": "2026-12-13T05:56:33Z"
+  },
   "openai/o1": {
     "supportsTools": true,
     "probedAt": "2026-08-29T16:51:33Z",
